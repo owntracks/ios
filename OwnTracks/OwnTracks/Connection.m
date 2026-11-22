@@ -975,7 +975,14 @@ willPerformHTTPRedirection:(NSHTTPURLResponse *)redirectResponse
         return data;
     }
     
+    if (onTheWire.length < crypto_secretbox_NONCEBYTES) {
+        return data;
+    }
     NSData *nonce = [onTheWire subdataWithRange:NSMakeRange(0, crypto_secretbox_NONCEBYTES)];
+    
+    if (onTheWire.length - crypto_secretbox_NONCEBYTES < 1) {
+        return data;
+    }
     NSData *ciphertext = [onTheWire subdataWithRange:NSMakeRange(crypto_secretbox_NONCEBYTES,
                                                                  onTheWire.length - crypto_secretbox_NONCEBYTES)];
     
