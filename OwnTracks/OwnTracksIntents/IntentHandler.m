@@ -60,7 +60,10 @@
             default:
                 break;
         }
-        [shared setObject:@{@"monitoring": @(monitoring), @"intentAuthKey": intent.IntentAuthKey} forKey:@"monitoringWithAuthKey"];
+        [shared setObject:@{@"monitoring": @(monitoring),
+                            @"intentAuthKey": intent.IntentAuthKey,
+                            @"intentSerial": [NSDate date]}
+                   forKey:@"monitoringWithAuthKey"];
         [shared synchronize];
         response = [[OwnTracksChangeMonitoringIntentResponse alloc] initWithCode:OwnTracksChangeMonitoringIntentResponseCodeSuccess userActivity:nil];
     }
@@ -86,7 +89,10 @@
     OwnTracksTagIntentResponse *response = [[OwnTracksTagIntentResponse alloc] initWithCode:OwnTracksTagIntentResponseCodeFailure userActivity:nil];
     if (intent.IntentAuthKey != nil) {
         NSUserDefaults *shared = [[NSUserDefaults alloc] initWithSuiteName:@"group.org.owntracks.Owntracks"];
-        [shared setObject:@{@"tag": intent.tag, @"intentAuthKey": intent.IntentAuthKey} forKey:@"tagWithAuthKey"];
+        [shared setObject:@{@"tag": intent.tag,
+                            @"intentAuthKey": intent.IntentAuthKey,
+                            @"intentSerial": [NSDate date]}
+                   forKey:@"tagWithAuthKey"];
         [shared synchronize];
         response = [[OwnTracksTagIntentResponse alloc] initWithCode:OwnTracksTagIntentResponseCodeSuccess userActivity:nil];
     }
@@ -102,7 +108,10 @@
     OwnTracksPointOfInterestIntentResponse *response = [[OwnTracksPointOfInterestIntentResponse alloc] initWithCode:OwnTracksPointOfInterestIntentResponseCodeFailure userActivity:nil];
     if (intent.IntentAuthKey != nil) {
         NSUserDefaults *shared = [[NSUserDefaults alloc] initWithSuiteName:@"group.org.owntracks.Owntracks"];
-        [shared setObject:@{@"poi": intent.name, @"intentAuthKey": intent.IntentAuthKey} forKey:@"poiWithAuthKey"];
+        [shared setObject:@{@"poi": intent.name,
+                            @"intentAuthKey": intent.IntentAuthKey,
+                            @"intentSerial": [NSDate date]}
+                   forKey:@"poiWithAuthKey"];
         [shared synchronize];
         response = [[OwnTracksPointOfInterestIntentResponse alloc] initWithCode:OwnTracksPointOfInterestIntentResponseCodeSuccess userActivity:nil];
     }
