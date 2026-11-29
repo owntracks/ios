@@ -1,6 +1,14 @@
 OwnTracks iOS App Release Notes
 ===================================
 
+## OwnTracks 27.1.3 iOS/ipadOS
+* Release Date 2026-11-29
+
+### UI enhancements and fixes
+
+- [FIX] Change monitoring mode does not work anymore #919
+- [FIX] check minimal  onTheWire.length in decrypt
+
 ## OwnTracks 27.1.2 iOS/ipadOS
 * Release Date 2026-10-17
 
